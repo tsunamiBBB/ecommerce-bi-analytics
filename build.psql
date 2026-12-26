@@ -1,0 +1,12 @@
+\set ON_ERROR_STOP on
+SET TIME ZONE 'UTC';
+\ir sql/01_raw_events.sql
+\copy raw_events FROM 'events.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')
+\ir sql/02_data_quality.sql
+\ir sql/03_dimensions.sql
+\ir sql/04_datalens_views.sql
+
+-- Выгрузки для двух вкладок дашборда.
+\copy (SELECT * FROM bi.mart_monthly_metrics ORDER BY month) TO 'csv/mart_monthly_metrics.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')
+\copy (SELECT * FROM bi.mart_monthly_funnel ORDER BY month) TO 'csv/mart_monthly_funnel.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')
+\copy (SELECT * FROM bi.mart_retention ORDER BY cohort_month) TO 'csv/mart_retention.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')

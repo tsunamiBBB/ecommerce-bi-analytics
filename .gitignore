@@ -1,0 +1,8 @@
+events.csv
+mart_cart_pairs.csv
+.env
+*.rar
+*.zip
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
